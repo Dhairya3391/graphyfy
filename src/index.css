@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--color-black);
+  background: var(--color-white);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-400);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-600);
+}
+
+/* Minimal animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.2s ease-out;
+}
+
+/* Minimal utilities */
+.border-minimal {
+  border: 1px solid var(--color-gray-200);
+}
+
+.shadow-minimal {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-minimal-lg {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-black text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors border-0;
+}
+
+.btn-secondary {
+  @apply bg-white text-black px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-50 transition-colors border border-gray-200;
+}
+
+.btn-minimal {
+  @apply bg-transparent text-gray-600 px-2 py-1 rounded text-sm hover:text-black hover:bg-gray-50 transition-colors border-0;
+}
+
+/* Input styles */
+.input-minimal {
+  @apply w-full px-3 py-2 bg-white border border-gray-200 rounded-md text-sm focus:outline-none focus:border-black transition-colors;
+}
+
+/* Auth component styles */
+.auth-input-field {
+  @apply w-full px-4 py-3 bg-white border border-gray-200 rounded-md text-sm focus:outline-none focus:border-black transition-colors;
+}
+
+.auth-button {
+  @apply w-full px-4 py-3 bg-black text-white rounded-md text-sm font-medium hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+}
+
+/* Card styles */
+.card-minimal {
+  @apply bg-white border border-gray-200 rounded-lg p-4 shadow-minimal;
+}
+
+.card-minimal-lg {
+  @apply bg-white border border-gray-200 rounded-lg p-6 shadow-minimal-lg;
+}
+
+/* Fullscreen styles */
+.fullscreen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: white;
+}
+
+/* Loading animations */
+@keyframes pulse-dot {
+  0%, 20% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  80%, 100% { transform: scale(1); }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s infinite;
+}
+
+/* Button focus states */
+.btn-primary:focus,
+.btn-secondary:focus,
+.auth-button:focus {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.input-minimal:focus {
+  outline: none;
+  border-color: #000;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
